@@ -1,0 +1,36 @@
+CREATE DATABASE db_quitanda;
+
+USE db_quitanda;
+
+CREATE TABLE tb_produtos (
+    id BIGINT AUTO_INCREMENT,
+    nome VARCHAR(255) NOT NULL,
+    quantidade INT,
+    data_validade DATE,
+    preco DECIMAL(10,2) NOT NULL,
+    PRIMARY KEY (id)
+);
+
+INSERT INTO tb_produtos (nome, quantidade, data_validade, preco)
+VALUES ("Banana", 1000, "2026-07-15", 12.99);
+
+INSERT INTO tb_produtos (nome, quantidade, data_validade, preco)
+VALUES
+("Cenoura", 800, "2026-07-25", 10.00),
+("Alface Higienizada", 100, "2026-07-12", 10.00);
+
+SELECT*FROM tb_produtos;
+
+SELECT nome_produto as Nome, preco FROM tb_produtos;
+
+UPDATE tb_produtos SET preco = 12.99 WHERE id = 1;
+
+
+DELETE FROM tb_produtos WHERE id = 4;
+DELETE FROM tb_produtos WHERE id = 5;
+
+
+
+ALTER TABLE tb_produtos MODIFY preco decimal(6,2); 
+
+ALTER TABLE tb_produtos CHANGE nome nome_produto varchar (255); 
